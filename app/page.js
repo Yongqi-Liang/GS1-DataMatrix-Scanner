@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { parseGS1, isGS1Result } from "../lib/gs1";
+import { parseGS1, isGS1Result, formatBracketed, formatRaw } from "../lib/gs1";
 
 let readerPromise = null;
 function loadReader() {
@@ -68,6 +68,7 @@ export default function Home() {
   const [results, setResults] = useState(null);
   const [error, setError] = useState("");
   const [history, setHistory] = useState([]);
+  const [formatMode, setFormatMode] = useState("bracketed"); // "bracketed" | "raw"
   const inputRef = useRef(null);
 
   const handleFile = useCallback(async (file) => {
@@ -180,6 +181,11 @@ export default function Home() {
 
       {results?.map((r, idx) => {
         const gs1 = isGS1Result(r) ? parseGS1(r.text) : null;
+        const shown = gs1
+          ? formatMode === "raw"
+            ? formatRaw(gs1)
+            : formatBracketed(gs1)
+          : r.text;
         return (
           <section key={idx} className="card">
             <div className="card-head">
@@ -189,14 +195,35 @@ export default function Home() {
                 <span className="meta">符号标识 {r.symbologyIdentifier}</span>
               )}
               {r.contentType && <span className="meta">{r.contentType}</span>}
+              {gs1 && (
+                <span className="toggle">
+                  <button
+                    className={formatMode === "bracketed" ? "on" : ""}
+                    onClick={() => setFormatMode("bracketed")}
+                  >
+                    括号串
+                  </button>
+                  <button
+                    className={formatMode === "raw" ? "on" : ""}
+                    onClick={() => setFormatMode("raw")}
+                  >
+                    原始串
+                  </button>
+                </span>
+              )}
               <button
                 className="copy"
-                onClick={() => navigator.clipboard.writeText(r.text)}
+                onClick={() => navigator.clipboard.writeText(shown)}
               >
-                复制原文
+                复制
               </button>
             </div>
-            <code className="raw">{r.text}</code>
+            <code className="raw">{shown.replace(/\x1d/g, "␝")}</code>
+            {gs1 && formatMode === "raw" && (
+              <p className="meta note">
+                ␝ 是 GS 分隔符（变长字段的结束标记），复制时是真正的分隔符字符。
+              </p>
+            )}
             {gs1 && (
               <table className="ai-table">
                 <thead>

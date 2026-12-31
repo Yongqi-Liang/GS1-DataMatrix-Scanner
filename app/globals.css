@@ -59,3 +59,9 @@ kbd {
   background: #fff; border: 1px solid #e2e5ea; border-radius: 10px;
   padding: 10px 14px; margin-bottom: 8px; word-break: break-all; font-size: 14px;
 }
+.toggle { display: inline-flex; border: 1px solid #d4d8de; border-radius: 8px; overflow: hidden; }
+.toggle button {
+  border: 0; background: #fff; padding: 5px 12px; cursor: pointer; font-size: 13px;
+}
+.toggle button.on { background: #1a1d21; color: #fff; }
+.note { margin: 8px 0 0; }
