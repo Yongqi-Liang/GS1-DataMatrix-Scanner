@@ -102,15 +102,10 @@ const INTRO = {
   },
 };
 
-function Intro() {
-  const [lang, setLang] = useState("zh");
+function Intro({ lang }) {
   const t = INTRO[lang];
   return (
     <section className="intro">
-      <div className="toggle lang">
-        <button className={lang === "zh" ? "on" : ""} onClick={() => setLang("zh")}>中文</button>
-        <button className={lang === "en" ? "on" : ""} onClick={() => setLang("en")}>English</button>
-      </div>
       <h2>{t.aboutTitle}</h2>
       <p>{t.about}</p>
       <p className="meta">
@@ -139,6 +134,7 @@ export default function Home() {
   const [error, setError] = useState("");
   const [history, setHistory] = useState([]);
   const [formatMode, setFormatMode] = useState("bracketed"); // "bracketed" | "raw"
+  const [lang, setLang] = useState("zh");
   const inputRef = useRef(null);
 
   const handleFile = useCallback(async (file) => {
@@ -202,15 +198,38 @@ export default function Home() {
   };
 
   return (
-    <main className="wrap">
-      <h1>GS1 扫码器</h1>
+    <>
+      <header className="site-header">
+        <div className="header-inner">
+          <div className="header-title">
+            <span className="logo">▦</span> GS1 扫码器
+            <span className="version">v1.0.0</span>
+          </div>
+          <div className="header-actions">
+            <span className="toggle">
+              <button className={lang === "zh" ? "on" : ""} onClick={() => setLang("zh")}>中文</button>
+              <button className={lang === "en" ? "on" : ""} onClick={() => setLang("en")}>EN</button>
+            </span>
+            <a
+              className="repo-link"
+              href="https://github.com/Yongqi-Liang/GS1-DataMatrix-Scanner"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+              Yongqi-Liang/GS1-DataMatrix-Scanner
+            </a>
+          </div>
+        </div>
+      </header>
+      <main className="wrap">
       <p className="sub">
         把图片<strong>拖进来</strong>，或在其他程序里复制图片后回到本页按{" "}
         <kbd>Ctrl/⌘ + V</kbd> 粘贴，即可识别 GS1 DataMatrix、GS1 QR、条形码等。
         全部在浏览器本地解码，图片不上传。
       </p>
 
-      <div className="layout">
+      <div className={`layout${preview ? " has-preview" : ""}`}>
       <div className="col-left">
       <div
         className={`dropzone${dragging ? " dragging" : ""}`}
@@ -342,7 +361,8 @@ export default function Home() {
       )}
       </div>
       </div>
-      <Intro />
-    </main>
+      <Intro lang={lang} />
+      </main>
+    </>
   );
 }
