@@ -3,7 +3,8 @@
 [中文](#中文) · [English](#english)
 
 **作者 / Author:** [Yongqi Liang](https://github.com/Yongqi-Liang) ·
-**仓库 / Repository:** https://github.com/Yongqi-Liang/GS1-DataMatrix-Scanner
+**仓库 / Repository:** https://github.com/Yongqi-Liang/GS1-DataMatrix-Scanner ·
+**在线体验 / Live demo:** https://yongqi-liang.github.io/GS1-DataMatrix-Scanner/
 
 ---
 
