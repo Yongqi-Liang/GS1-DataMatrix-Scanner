@@ -1,0 +1,61 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Microsoft YaHei", sans-serif;
+  background: #f6f7f9;
+  color: #1a1d21;
+}
+.wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 80px; }
+h1 { font-size: 28px; margin: 0 0 8px; }
+.sub { color: #555c66; line-height: 1.7; margin: 0 0 24px; }
+kbd {
+  background: #eceef1; border: 1px solid #d4d8de; border-bottom-width: 2px;
+  border-radius: 4px; padding: 1px 6px; font-size: 13px;
+}
+.dropzone {
+  border: 2px dashed #b9c0ca; border-radius: 16px; background: #fff;
+  min-height: 280px; display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: border-color .15s, background .15s; padding: 20px;
+}
+.dropzone.dragging { border-color: #2563eb; background: #eff4ff; }
+.hint { text-align: center; color: #7a828e; line-height: 1.8; }
+.hint-icon { font-size: 56px; line-height: 1; color: #c3cad4; }
+.preview { max-width: 100%; max-height: 420px; border-radius: 8px; }
+.filename { color: #7a828e; font-size: 13px; text-align: center; }
+.status { text-align: center; color: #2563eb; }
+.error { color: #b3261e; background: #fdecea; border-radius: 8px; padding: 12px 16px; }
+.card {
+  background: #fff; border: 1px solid #e2e5ea; border-radius: 14px;
+  padding: 18px 20px; margin-top: 20px;
+}
+.card-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.badge {
+  background: #1a1d21; color: #fff; border-radius: 999px;
+  padding: 3px 12px; font-size: 13px; font-weight: 600;
+}
+.badge.gs1 { background: #2563eb; }
+.badge.small { padding: 1px 8px; font-size: 12px; }
+.meta { color: #7a828e; font-size: 13px; }
+.copy {
+  margin-left: auto; border: 1px solid #d4d8de; background: #fff;
+  border-radius: 8px; padding: 5px 12px; cursor: pointer; font-size: 13px;
+}
+.copy:hover { background: #f0f2f5; }
+.raw {
+  display: block; margin-top: 14px; background: #f6f7f9; border-radius: 8px;
+  padding: 12px 14px; word-break: break-all; font-size: 15px;
+}
+.ai-table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+.ai-table th, .ai-table td {
+  text-align: left; padding: 9px 10px; border-bottom: 1px solid #eceef1;
+  font-size: 14px; vertical-align: top;
+}
+.ai-table th { color: #7a828e; font-weight: 600; }
+.history { margin-top: 36px; }
+.history h2 { font-size: 17px; }
+.history ul { list-style: none; padding: 0; }
+.history li {
+  background: #fff; border: 1px solid #e2e5ea; border-radius: 10px;
+  padding: 10px 14px; margin-bottom: 8px; word-break: break-all; font-size: 14px;
+}
