@@ -60,6 +60,74 @@ async function decodeFile(file) {
   return results;
 }
 
+
+const INTRO = {
+  zh: {
+    aboutTitle: "关于这个项目",
+    about:
+      "GS1 DataMatrix Scanner 是一个开源的浏览器扫码工具：把图片拖拽进页面，或从其他程序复制图片后粘贴（Ctrl/⌘ + V），即可识别 GS1 DataMatrix、GS1 QR Code、GS1-128 以及常见条形码，并把 GS1 应用标识符（AI）逐项解析。解码引擎是 zxing-cpp 的 WebAssembly 版，全部在浏览器本地运行，图片不上传服务器。",
+    codeTitle: "这是什么码？GS1 DataMatrix",
+    code: [
+      "Data Matrix 是一种二维矩阵码（ECC 200），由黑白方块组成，左侧和底部是实心的 L 形寻像边，另外两边是交替的时钟边。它能在很小的面积里装下较多数据，并带纠错，所以广泛用在药品、医疗器械、电子元件等小件物品的追溯标签上。",
+      "GS1 DataMatrix 是它在 GS1 标准下的用法：数据开头带一个 FNC1 标记，表明内容按 GS1 规则组织——一串「应用标识符（AI）+ 值」。例如 (01) 是 GTIN（产品代码），(21) 是序列号，(17) 是有效期，(10) 是批号。括号只是人读格式，码里实际编码的是 AI 数字本身，变长字段之间用 GS 分隔符切分——本页结果区可以切换「括号串 / 原始串」查看两种形态。",
+      "药品追溯是典型场景：一件药品的中包或大箱上印一个 GS1 DataMatrix，扫一下就能拿到产品、批号、有效期和唯一序列号，出入库、召回、验真都靠它。",
+    ],
+    gs1Title: "什么是 GS1？",
+    gs1: [
+      "GS1 是全球通用的供应链标识标准组织（前身是 EAN/UCC），我们日常商品上的条形码（EAN-13）就是它制定的。它给产品（GTIN）、物流单元（SSCC）、位置（GLN）、资产、单据等都定义了全球唯一的编码方式，让不同企业、不同国家的系统能用同一种语言交换数据。",
+      "GS1 的核心机制是应用标识符（Application Identifier，AI）：用 2~4 位数字前缀标明后面数据的含义，(01) 产品、(10) 批号、(17) 有效期、(21) 序列号、(00) 托盘/箱号等等。同一套 AI 规则可以装进 GS1-128（一维）、GS1 DataMatrix、GS1 QR Code 等不同码制里，扫码设备读到的都是同一套语义。",
+    ],
+    author: "作者",
+    repo: "GitHub 仓库",
+  },
+  en: {
+    aboutTitle: "About this project",
+    about:
+      "GS1 DataMatrix Scanner is an open-source browser-based scanner: drag an image into the page, or copy an image in another app and paste it here (Ctrl/⌘ + V), to decode GS1 DataMatrix, GS1 QR Code, GS1-128 and common barcodes, with every GS1 Application Identifier (AI) parsed out. Decoding runs entirely in your browser via the WebAssembly build of zxing-cpp — images are never uploaded.",
+    codeTitle: "What code is this? GS1 DataMatrix",
+    code: [
+      "Data Matrix is a 2D matrix symbology (ECC 200) made of black and white cells, with solid L-shaped finder borders on the left and bottom and alternating clock tracks on the other two sides. It packs a lot of data into a tiny area with error correction, which is why it is widely used on traceability labels for pharmaceuticals, medical devices and electronic components.",
+      "GS1 DataMatrix is its GS1-standard form: the data starts with an FNC1 marker and is organised as a series of Application Identifier (AI) + value pairs — (01) GTIN, (21) serial number, (17) expiration date, (10) batch/lot. The parentheses are only the human-readable presentation; the symbol itself encodes the AI digits, with GS separators terminating variable-length fields. Use the bracketed/raw toggle in the result card to see both forms.",
+      "Pharma traceability is the classic use case: one GS1 DataMatrix on a carton or case carries the product, batch, expiry and a unique serial, powering goods-in/out, recalls and authentication.",
+    ],
+    gs1Title: "What is GS1?",
+    gs1: [
+      "GS1 is the global supply-chain identification standards organisation (formerly EAN/UCC) behind the EAN-13 barcode on everyday products. It defines globally unique keys for products (GTIN), logistic units (SSCC), locations (GLN), assets and documents, so systems across companies and countries can exchange data in one common language.",
+      "Its core mechanism is the Application Identifier (AI): a 2–4 digit prefix that declares what the following data means — (01) product, (10) batch, (17) expiry, (21) serial, (00) pallet/case ID, and so on. The same AI grammar fits into GS1-128 (linear), GS1 DataMatrix and GS1 QR Code, so every scanner reads the same semantics regardless of symbology.",
+    ],
+    author: "Author",
+    repo: "GitHub repository",
+  },
+};
+
+function Intro() {
+  const [lang, setLang] = useState("zh");
+  const t = INTRO[lang];
+  return (
+    <section className="intro">
+      <div className="toggle lang">
+        <button className={lang === "zh" ? "on" : ""} onClick={() => setLang("zh")}>中文</button>
+        <button className={lang === "en" ? "on" : ""} onClick={() => setLang("en")}>English</button>
+      </div>
+      <h2>{t.aboutTitle}</h2>
+      <p>{t.about}</p>
+      <p className="meta">
+        {t.author}:{" "}
+        <a href="https://github.com/Yongqi-Liang" target="_blank" rel="noreferrer">Yongqi Liang</a>
+        {" · "}
+        {t.repo}:{" "}
+        <a href="https://github.com/Yongqi-Liang/GS1-DataMatrix-Scanner" target="_blank" rel="noreferrer">
+          github.com/Yongqi-Liang/GS1-DataMatrix-Scanner
+        </a>
+      </p>
+      <h2>{t.codeTitle}</h2>
+      {t.code.map((para, i) => <p key={i}>{para}</p>)}
+      <h2>{t.gs1Title}</h2>
+      {t.gs1.map((para, i) => <p key={i}>{para}</p>)}
+    </section>
+  );
+}
+
 export default function Home() {
   const [dragging, setDragging] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -266,6 +334,7 @@ export default function Home() {
           </ul>
         </section>
       )}
+      <Intro />
     </main>
   );
 }

@@ -65,3 +65,9 @@ kbd {
 }
 .toggle button.on { background: #1a1d21; color: #fff; }
 .note { margin: 8px 0 0; }
+.intro { margin-top: 56px; border-top: 1px solid #e2e5ea; padding-top: 28px; }
+.intro h2 { font-size: 19px; margin: 28px 0 10px; }
+.intro p { line-height: 1.85; color: #33383f; margin: 0 0 12px; }
+.intro a { color: #2563eb; text-decoration: none; }
+.intro a:hover { text-decoration: underline; }
+.toggle.lang { float: right; }
