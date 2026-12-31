@@ -14,5 +14,12 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "zxing-wasm": "^3.1.9"
+  },
+  "license": "Apache-2.0",
+  "author": "Yongqi Liang (https://github.com/Yongqi-Liang)",
+  "homepage": "https://yongqi-liang.github.io/GS1-DataMatrix-Scanner/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Yongqi-Liang/GS1-DataMatrix-Scanner.git"
   }
 }
