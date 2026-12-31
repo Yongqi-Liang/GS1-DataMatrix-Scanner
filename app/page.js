@@ -210,6 +210,8 @@ export default function Home() {
         全部在浏览器本地解码，图片不上传。
       </p>
 
+      <div className="layout">
+      <div className="col-left">
       <div
         className={`dropzone${dragging ? " dragging" : ""}`}
         onDragOver={(e) => {
@@ -249,6 +251,8 @@ export default function Home() {
         </p>
       )}
 
+      </div>
+      <div className="col-right">
       {results?.map((r, idx) => {
         const gs1 = isGS1Result(r) ? parseGS1(r.text) : null;
         const shown = gs1
@@ -336,6 +340,8 @@ export default function Home() {
           </ul>
         </section>
       )}
+      </div>
+      </div>
       <Intro />
     </main>
   );
