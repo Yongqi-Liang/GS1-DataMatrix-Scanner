@@ -9,7 +9,9 @@ function loadReader() {
     readerPromise = import("zxing-wasm/reader").then((mod) => {
       mod.setZXingModuleOverrides({
         locateFile: (path) =>
-          path.endsWith(".wasm") ? "/zxing_reader.wasm" : path,
+          path.endsWith(".wasm")
+            ? `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/zxing_reader.wasm`
+            : path,
       });
       return mod;
     });
